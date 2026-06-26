@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Giocatori</h1>
+<div class="bg-gray-800 rounded-lg p-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+        {% for p in players %}
+        <a href="/players/{{ p.id }}" class="flex justify-between py-2 px-3 hover:bg-gray-700 rounded">
+            <span>{{ p.name }}</span>
+            <span class="text-gray-400">{{ p.role }} - {{ p.club }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

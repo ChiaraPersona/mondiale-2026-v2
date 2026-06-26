@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Amministrazione</h1>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-gray-800 rounded-lg p-4">
+        <h2 class="text-xl font-semibold mb-3">Azioni</h2>
+        <button hx-post="/api/scrape/run" hx-target="#scrape-result" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded mb-2 block w-full text-left">
+            Avvia scraping completo
+        </button>
+        <div id="scrape-result" class="mt-2"></div>
+    </div>
+    <div class="bg-gray-800 rounded-lg p-4">
+        <h2 class="text-xl font-semibold mb-3">Log scraping</h2>
+        {% for log in logs %}
+        <div class="py-1 border-b border-gray-700 text-sm">
+            <span class="text-gray-400">{{ log.created_at.strftime('%d/%m %H:%M') }}</span>
+            <span class="ml-2">{{ log.source }}</span>
+            <span class="ml-2 {% if log.status == 'success' %}text-green-400{% else %}text-red-400{% endif %}">{{ log.status }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

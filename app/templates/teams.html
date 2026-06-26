@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Squadre</h1>
+{% for group, teams in groups.items() %}
+<div class="mb-6">
+    <h2 class="text-xl font-semibold mb-3 text-blue-400">Girone {{ group }}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {% for t in teams %}
+        <a href="/teams/{{ t.id }}" class="bg-gray-800 hover:bg-gray-700 rounded-lg p-3 flex items-center gap-3">
+            <span class="text-lg font-medium">{{ t.name }}</span>
+            <span class="text-gray-400 text-sm ml-auto">#{{ t.fifa_rank }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

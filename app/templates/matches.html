@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Partite</h1>
+<div class="bg-gray-800 rounded-lg p-4">
+    {% for m in matches %}
+    <a href="/matches/{{ m.id }}" class="flex justify-between py-2 px-3 hover:bg-gray-700 rounded border-b border-gray-700">
+        <span>{{ m.home_team_id }} vs {{ m.away_team_id }}</span>
+        <span class="text-gray-400">{{ m.match_date.strftime('%d/%m/%Y %H:%M') }} - {{ m.stage }}</span>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-2">{{ player.name }}</h1>
+<p class="text-gray-400 mb-4">{{ player.role }} | {{ player.club }} | {{ team.name if team else '' }}</p>
+<div class="bg-gray-800 rounded-lg p-4 mb-6">
+    <p>Status: {{ player.status }}</p>
+    <p>Titolare: {{ 'Si' if player.is_starter else 'No' }}</p>
+    <p>Capitano: {{ 'Si' if player.is_captain else 'No' }}</p>
+</div>
+<a href="/players" class="text-blue-400 hover:underline">&larr; Torna ai giocatori</a>
+{% endblock %}
